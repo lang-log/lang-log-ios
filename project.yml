@@ -1,0 +1,32 @@
+# XcodeGen project: `xcodegen generate` writes App.xcodeproj (not committed).
+# The site's pages are put into site/ by research-aide .github/workflows/mobile-apps.yml.
+name: App
+options:
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  App:
+    type: application
+    scheme: {}
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: site
+        type: folder
+        buildPhase: resources
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: Lang Log
+        CFBundleShortVersionString: "0.1.0"
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.langlog.app
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"

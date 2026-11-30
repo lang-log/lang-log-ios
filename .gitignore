@@ -1,0 +1,5 @@
+# Written by the build (research-aide .github/workflows/mobile-apps.yml) from the site.
+/site/
+/App.xcodeproj/
+/build/
+/Sources/Info.plist
