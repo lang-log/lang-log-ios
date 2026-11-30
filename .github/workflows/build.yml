@@ -1,0 +1,21 @@
+# Build and lint the app on every pull request, without the site's pages (the site's apps.yml
+# builds it with them, through research-aide .github/workflows/mobile-apps.yml).
+name: build
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: xcrun swift-format lint --strict --recursive Sources
+      - run: mkdir -p site && brew install xcodegen && xcodegen generate
+      - run: |
+          xcodebuild -project App.xcodeproj -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
