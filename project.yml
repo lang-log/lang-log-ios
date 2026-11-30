@@ -1,5 +1,6 @@
 # XcodeGen project: `xcodegen generate` writes App.xcodeproj (not committed).
-# The site's pages are put into site/ by research-aide .github/workflows/mobile-apps.yml.
+# The site's pages are packed into site/site.pack by research-aide
+# .github/workflows/mobile-apps.yml.
 name: App
 options:
   deploymentTarget:
